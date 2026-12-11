@@ -1,0 +1,87 @@
+{
+  "brand": "Fernhill Software",
+  "product": "Fernhill Data Quality Platform",
+  "note": "Starter profile exported by the product marketing agent. Review before use.",
+  "domain": "fernhill.example",
+  "audiences": [
+    "Analytics leader (Director of Analytics, BI Director)",
+    "Data leader (VP of Data, Head of Data Engineering)",
+    "Finance leader (CFO, VP Finance)"
+  ],
+  "voice": "Plain, confident, practical. Talk like a smart colleague, not a billboard.",
+  "avoid_words": [
+    "best-in-class",
+    "world-class",
+    "revolutionary",
+    "game-changer",
+    "cutting-edge",
+    "seamless",
+    "synergy",
+    "leverage",
+    "leading",
+    "fastest",
+    "guarantee"
+  ],
+  "known_acronyms": [
+    "FAQ",
+    "AI",
+    "CFO",
+    "VP",
+    "BI"
+  ],
+  "themes": {
+    "duplicate records": {
+      "fit": 1.0,
+      "triggers": [
+        "duplicate records",
+        "duplicate contacts",
+        "duplicates",
+        "dedupe",
+        "deduplication"
+      ]
+    },
+    "trusted reporting": {
+      "fit": 0.7,
+      "triggers": [
+        "data quality",
+        "bad data",
+        "reporting accuracy",
+        "trusted data",
+        "single source of truth"
+      ]
+    },
+    "customer data cleanup": {
+      "fit": 0.4,
+      "triggers": [
+        "data cleanup",
+        "crm cleanup",
+        "clean crm",
+        "messy data",
+        "data hygiene",
+        "customer data"
+      ]
+    },
+    "data governance": {
+      "fit": 0.5,
+      "triggers": [
+        "data governance",
+        "master data management",
+        "data stewardship"
+      ]
+    }
+  },
+  "competitors": [
+    {
+      "name": "Clearline Data",
+      "note": "Fast cleanup: one-time cleanup projects"
+    },
+    {
+      "name": "Datavault Pro",
+      "note": "Governance and compliance"
+    },
+    {
+      "name": "Purestream",
+      "note": "Real-time data pipelines"
+    }
+  ]
+}

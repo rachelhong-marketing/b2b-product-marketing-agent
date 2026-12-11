@@ -1,0 +1,226 @@
+{
+  "brand": "Fernhill Software",
+  "product": "Fernhill Data Quality Platform",
+  "category": "customer data quality software that finds and merges duplicate customer records across systems",
+  "as_of": "2026-11-24",
+  "statement_parts": [
+    {
+      "label": "For",
+      "text": "Director of Analytics at financial services companies with 1000-10000 employees"
+    },
+    {
+      "label": "Whose problem is",
+      "text": "reports do not match"
+    },
+    {
+      "label": "Fernhill Data Quality Platform is",
+      "text": "customer data quality software that finds and merges duplicate customer records across systems"
+    },
+    {
+      "label": "The main benefit (write one sentence)",
+      "text": "[MISSING: write it. Strongest pillar: Keep them out: monitoring so duplicate records don't come back]"
+    },
+    {
+      "label": "Unlike (most named in lost deals)",
+      "text": "Clearline Data"
+    },
+    {
+      "label": "What only we do (write one sentence)",
+      "text": "[MISSING: write it. Claim nobody tracked makes: Keep them out: monitoring so duplicate records don't come back]"
+    }
+  ],
+  "icp_status": "CONFIRMED",
+  "icp_confirmed": [
+    {
+      "segment": "Retail, 1000-10000",
+      "decided_by": "Sample Product Marketer",
+      "date": "2026-11-10",
+      "note": "core target for the second half"
+    },
+    {
+      "segment": "Financial services, 1000-10000",
+      "decided_by": "Sample Product Marketer",
+      "date": "2026-11-10",
+      "note": "core target for the second half"
+    }
+  ],
+  "icp_hypotheses": [
+    {
+      "segment": "Financial services, 1000-10000",
+      "deals": 12,
+      "score": 59.7,
+      "decision": "confirmed"
+    },
+    {
+      "segment": "Retail, 1000-10000",
+      "deals": 14,
+      "score": 58.6,
+      "decision": "confirmed"
+    },
+    {
+      "segment": "Healthcare, 1000-10000",
+      "deals": 8,
+      "score": 40.0,
+      "decision": "needs decision"
+    }
+  ],
+  "personas": [
+    {
+      "name": "Analytics leader",
+      "titles": [
+        "Director of Analytics",
+        "BI Director"
+      ],
+      "won_deals": 14,
+      "main_pains": [
+        "reports do not match",
+        "duplicates come back after cleanup",
+        "merging will break reports"
+      ],
+      "lead_with": [
+        "Find them: see how many duplicate records you have across systems",
+        "Keep them out: monitoring so duplicate records don't come back",
+        "Merge them: one record per customer, without breaking reports"
+      ],
+      "usable_proof": [
+        "p5",
+        "p1",
+        "p2",
+        "p4"
+      ]
+    },
+    {
+      "name": "Data leader",
+      "titles": [
+        "VP of Data",
+        "Head of Data Engineering"
+      ],
+      "won_deals": 9,
+      "main_pains": [
+        "duplicates come back after cleanup",
+        "which record is the right one",
+        "merging will break reports"
+      ],
+      "lead_with": [
+        "Merge them: one record per customer, without breaking reports",
+        "Keep them out: monitoring so duplicate records don't come back"
+      ],
+      "usable_proof": [
+        "p2",
+        "p4",
+        "p1"
+      ]
+    },
+    {
+      "name": "Finance leader",
+      "titles": [
+        "CFO",
+        "VP Finance"
+      ],
+      "won_deals": 3,
+      "main_pains": [
+        "duplicates come back after cleanup",
+        "merging will break reports"
+      ],
+      "lead_with": [
+        "Keep them out: monitoring so duplicate records don't come back",
+        "Merge them: one record per customer, without breaking reports"
+      ],
+      "usable_proof": [
+        "p1",
+        "p2",
+        "p4"
+      ]
+    }
+  ],
+  "pillars": [
+    {
+      "claim": "Keep them out: monitoring so duplicate records don't come back",
+      "pain_answered": [
+        "duplicates come back after cleanup"
+      ],
+      "usable_proof": [
+        "p1",
+        "p2"
+      ],
+      "only_us": true
+    },
+    {
+      "claim": "Merge them: one record per customer, without breaking reports",
+      "pain_answered": [
+        "merging will break reports",
+        "which record is the right one"
+      ],
+      "usable_proof": [
+        "p2",
+        "p4"
+      ],
+      "only_us": true
+    },
+    {
+      "claim": "Find them: see how many duplicate records you have across systems",
+      "pain_answered": [
+        "reports do not match"
+      ],
+      "usable_proof": [
+        "p5"
+      ],
+      "only_us": true
+    }
+  ],
+  "proof_register": [
+    {
+      "id": "p1",
+      "usable": true,
+      "status": "expires soon (2026-12-31)"
+    },
+    {
+      "id": "p2",
+      "usable": true,
+      "status": "expires soon (2026-12-31)"
+    },
+    {
+      "id": "p3",
+      "usable": true,
+      "status": "expires soon (2026-12-31)"
+    },
+    {
+      "id": "p4",
+      "usable": true,
+      "status": "valid until 2027-06-30"
+    },
+    {
+      "id": "p5",
+      "usable": true,
+      "status": "valid until 2027-05-01"
+    },
+    {
+      "id": "p6",
+      "usable": false,
+      "status": "expired 2026-09-30"
+    },
+    {
+      "id": "p7",
+      "usable": false,
+      "status": "not approved"
+    }
+  ],
+  "competitors": [
+    "Clearline Data",
+    "Datavault Pro",
+    "Purestream"
+  ],
+  "avoid_words": [
+    "best-in-class",
+    "world-class",
+    "revolutionary",
+    "game-changer",
+    "cutting-edge",
+    "seamless",
+    "synergy",
+    "leverage",
+    "leading",
+    "fastest",
+    "guarantee"
+  ]
+}
