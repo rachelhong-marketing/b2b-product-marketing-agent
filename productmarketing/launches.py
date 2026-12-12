@@ -126,8 +126,8 @@ def _checklist(ctx, r, path):
     L += ["- [ ] Field guide updated for each affected persona.", "- [ ] One-sheet drafted from approved messaging and usable proof.",
           "- [ ] Measurement plan: [MISSING: goals and how they will be measured]"]
     if path == "market launch" or path == "market":
-        L += ["- [ ] Campaign theme, plan and core brief (Campaign Assistant, step 3).", "- [ ] Content topics and drafts (Content Strategy Assistant, step 4).",
-              "- [ ] Paid media plan and tracking (Paid Media Planner, step 6).", "- [ ] Sales enablement and talk track."]
+        L += ["- [ ] Campaign theme, plan and core brief (Campaign Assistant, step 2).", "- [ ] Content topics and drafts (Content Strategy Assistant, step 3).",
+              "- [ ] Paid media plan and tracking (Paid Media Planner, step 5).", "- [ ] Sales enablement and talk track."]
     elif path == "sales launch" or path == "sales":
         L += ["- [ ] Internal announcement.", "- [ ] Training outline and talk track for sales.", "- [ ] Update the sales playbook and battlecards."]
     else:
