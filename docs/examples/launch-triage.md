@@ -29,9 +29,9 @@ How it works: seven questions, 0 to 2 points each (14 in all). 9 or more points 
 - [ ] Field guide updated for each affected persona.
 - [ ] One-sheet drafted from approved messaging and usable proof.
 - [ ] Measurement plan: [MISSING: goals and how they will be measured]
-- [ ] Campaign theme, plan and core brief (Campaign Assistant, step 2).
-- [ ] Content topics and drafts (Content Strategy Assistant, step 3).
-- [ ] Paid media plan and tracking (Paid Media Planner, step 4).
+- [ ] Campaign theme, plan and core brief (Campaign Assistant, step 3).
+- [ ] Content topics and drafts (Content Strategy Assistant, step 4).
+- [ ] Paid media plan and tracking (Paid Media Planner, step 6).
 - [ ] Sales enablement and talk track.
 - [ ] Review the results on 2027-08-14 (180 days after the target date).
 
@@ -59,9 +59,9 @@ How it works: seven questions, 0 to 2 points each (14 in all). 9 or more points 
 - [ ] Field guide updated for each affected persona.
 - [ ] One-sheet drafted from approved messaging and usable proof.
 - [ ] Measurement plan: [MISSING: goals and how they will be measured]
-- [ ] Campaign theme, plan and core brief (Campaign Assistant, step 2).
-- [ ] Content topics and drafts (Content Strategy Assistant, step 3).
-- [ ] Paid media plan and tracking (Paid Media Planner, step 4).
+- [ ] Campaign theme, plan and core brief (Campaign Assistant, step 3).
+- [ ] Content topics and drafts (Content Strategy Assistant, step 4).
+- [ ] Paid media plan and tracking (Paid Media Planner, step 6).
 - [ ] Sales enablement and talk track.
 - [ ] Review the results on 2027-07-19 (180 days after the target date).
 
