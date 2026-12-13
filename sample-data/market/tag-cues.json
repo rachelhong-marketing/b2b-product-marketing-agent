@@ -1,0 +1,55 @@
+{
+ "ongoing monitoring": [
+  "ongoing monitoring",
+  "continuous",
+  "always-on",
+  "as it changes",
+  "keep them out"
+ ],
+ "safe merge": [
+  "merge",
+  "golden record",
+  "survivorship",
+  "without breaking"
+ ],
+ "duplicate count": [
+  "duplicate records",
+  "find duplicates",
+  "how many duplicate"
+ ],
+ "fast setup": [
+  "up and running in",
+  "set up in",
+  "fast setup",
+  "in an afternoon",
+  "in days",
+  "in minutes",
+  "go live in"
+ ],
+ "cross-system": [
+  "across systems",
+  "across your crm",
+  "connectors",
+  "billing and support",
+  "cross-system"
+ ],
+ "fast cleanup": [
+  "fast cleanup",
+  "cleanup project",
+  "one-time cleanup"
+ ],
+ "governance": [
+  "governance",
+  "policy controls",
+  "policy templates",
+  "compliance"
+ ],
+ "audit trail": [
+  "audit trail",
+  "logged for compliance"
+ ],
+ "real-time pipelines": [
+  "real-time",
+  "in milliseconds"
+ ]
+}

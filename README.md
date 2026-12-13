@@ -30,7 +30,7 @@ Export these from your own systems as CSV files (names removed) and put them in 
 | Target account list | The accounts sales and marketing are going after | Your CRM or ABM tool |
 | Sales notes | Short notes from sales about why deals were won or lost | Sales team |
 | Customer interviews | Notes from customer and prospect calls: who they are, their pain, what they asked | Interview notes, call recordings |
-| Competitor claims | What competitors say publicly about themselves | Their websites |
+| Competitor claims | What competitors say publicly about themselves. `watch` reads their public pages and drafts rows for you to confirm | Their websites, or the `watch` command |
 | Proof points | Each claim you want to make, its source, who approved it, and when it expires | Product marketer |
 | Product profile | Your differentiators, buyer types, topics and words to avoid | Product marketer |
 | Launch requests and results (optional) | Planned launches with seven yes/no answers, and goals vs. actual for past launches | Product marketer |
@@ -45,6 +45,7 @@ Export these from your own systems as CSV files (names removed) and put them in 
 | Proof point list | Which claims you can use today, which are about to expire and which can't be used | [Positioning and messaging](docs/example-positioning-and-messaging.md) |
 | Persona field guides | For each buyer type: their pains, triggers, objections and what to lead with | [Field guide](docs/examples/field-guide-analytics-leader.md) |
 | Battlecards | One page per competitor, for sales, from public information | [Battlecard](docs/examples/battlecard-clearline-data.md) |
+| Competitor watch | What competitors' public pages say now, what changed since the last look, how the category talks, and draft rows for the competitor list | [Competitor watch](docs/examples/competitor-watch.md) |
 | One-sheets | A customer-facing page using only approved, in-date proof | [One-sheet](docs/examples/one-sheet-data-leader.md) |
 | Launch triage | A market launch, sales launch or no launch suggestion, with the points behind it | [Launch triage](docs/examples/launch-triage.md) |
 | Sales playbook outline | The confirmed customer, buyers, messages and objections, ready for sales to fill in | [Playbook](docs/examples/playbook-outline.md) |
@@ -79,6 +80,7 @@ It does not replace the product marketer. The ideal customer profile, the final 
 | Positioning and messaging document, with ICP hypotheses | `build` | Deals, target accounts, sales notes, interviews, competitors, proof register | The ICP decision, the positioning sentences, approvals |
 | Persona field guides | `fieldguides` | Interviews, deals, pillars, usable proof | The message for each persona, first-call questions |
 | One-sheet drafts (external) | `onesheets` | Approved pillars and usable proof only | Headline, problem, customer quote, call to action |
+| Competitor watch (internal) | `watch` | Competitors' public pages (saved copies, or `--live`), your last snapshot, your own claims, `market/tag-cues.json`, a hand-kept social log | Confirm each draft row, the tags and the price tier; look up social posts and ads by hand |
 | Battlecards (internal) | `battlecards` | Public competitor claims, your deals and sales notes | Strengths, how to handle them, from sales |
 | Launch triage and plan skeletons | `launches` | Seven answers per launch request, linked claims | The answers, the market or sales launch decision, measurement goals |
 | Sales playbook outline | `playbook` | The confirmed ICP, personas, pillars, objections | The talk tracks, handoff rules |
@@ -109,6 +111,7 @@ python3 -m productmarketing build --data sample-data --out-dir output --as-of 20
 python3 -m productmarketing check output/positioning-and-messaging.md --profile sample-data/company/product-profile.json
 python3 -m productmarketing icp --data sample-data
 python3 -m productmarketing proofs --data sample-data --as-of 2026-11-24
+python3 -m productmarketing watch --data sample-data --out-dir output/watch --as-of 2026-11-24
 python3 -m productmarketing battlecards --data sample-data --out-dir output --as-of 2026-11-24
 python3 -m productmarketing fieldguides --data sample-data --out-dir output --as-of 2026-11-24
 python3 -m productmarketing onesheets --data sample-data --out-dir output --as-of 2026-11-24
@@ -136,7 +139,10 @@ See [docs/data-guide.md](docs/data-guide.md) for columns and how to export each 
 | `accounts/target-accounts.csv` | The target account list (ids and attributes, no names) |
 | `customers/sales-input.csv` | Short notes from sales, tied to a deal |
 | `customers/interviews.csv` | Customer interview and call notes |
-| `market/competitors.csv` | Public competitor claims |
+| `market/competitors.csv` | Public competitor claims you have confirmed |
+| `market/competitor-sites.csv` | Competitors to watch: name, base URL, pages to read (`kind:path`), optional RSS feed |
+| `market/tag-cues.json` | Phrases that map a competitor's wording to your differentiator tags. A person keeps it |
+| `market/social-log.csv` | Optional. Posts and ads a person found by hand: competitor, date, channel, topic, claim or offer, link |
 | `company/product-profile.json` | Differentiators, personas, content topics, words to avoid |
 | `company/proof-points.csv` | The proof-point register |
 | `launches/launch-requests.csv` | Launch requests with the seven triage answers and the claims each rests on |
@@ -222,6 +228,7 @@ If the ICP is still a DRAFT, the exported files say so. A test loads the exporte
 - **A target list is not proof of fit.** It reflects how the list was built. The document compares it with wins before anyone relies on it.
 - **Small groups are not ranked.** A segment needs 5 closed deals and 3 wins. Sales notes are counted by segment and show how many reps said it.
 - **Scores compare options in one run.** They are not forecasts, and a few deals move them a lot.
+- **Competitor watch reads public pages only, slowly, and obeys robots.txt.** A site that asks not to be read is skipped. There is no social media scraping: LinkedIn and the ad libraries are looked up by a person and logged in `social-log.csv`. It records what a site says, not whether it is true. Rows it drafts for `competitors.csv` are marked DRAFT with strengths left empty. Pages that load text with JavaScript may come back thin.
 - **Competitor data is public information only.** Do not use confidential or leaked material.
 - **Customer privacy.** Keep names out of the files. Keep your own data in a private folder, not in this repo.
 

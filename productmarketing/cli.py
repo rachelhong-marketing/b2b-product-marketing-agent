@@ -5,6 +5,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from . import watch as watchmod
 from . import battlecards, check as checkmod, decisions as decmod, export, fieldguides, launches, messaging, onesheets, playbook, proofs as proofmod, research, reviews, voice
 from .util import slug
 
@@ -85,6 +86,14 @@ def main(argv=None):
         x.add_argument("--data", required=True)
         x.add_argument("--out-dir", default="output")
         x.add_argument("--as-of")
+    w = sub.add_parser("watch", help="read competitors' public pages, compare with the last look and with your claims, draft competitor rows")
+    w.add_argument("--data", required=True)
+    w.add_argument("--sites", help="CSV of competitor sites (default: <data>/market/competitor-sites.csv)")
+    w.add_argument("--out-dir", default="output/watch")
+    w.add_argument("--live", action="store_true", help="fetch the public pages (default: read saved copies in <data>/market/sites)")
+    w.add_argument("--delay", type=float, default=3.0, help="seconds between live requests")
+    w.add_argument("--as-of")
+    w.add_argument("--previous", help="an earlier snapshot JSON to compare with (default: the latest saved one)")
     vc = sub.add_parser("voice-check", help="compare a draft with the voice guide: avoid words, terminology, style drift")
     vc.add_argument("file")
     vc.add_argument("--data", required=True)
@@ -122,6 +131,11 @@ def main(argv=None):
         ctx["statement_parts"] = messaging.statement_parts(ctx)
         for rel in write_assets(ctx, a.out_dir, a.data, only={a.cmd}):
             print(f"Wrote {Path(a.out_dir) / rel}")
+    elif a.cmd == "watch":
+        sites = a.sites or str(Path(a.data) / "market" / "competitor-sites.csv")
+        res = watchmod.run(a.data, sites, a.out_dir, _date(a.as_of) or date.today(), "live" if a.live else "folder", delay=a.delay, previous=a.previous)
+        n = sum(1 for c in res["snapshot"]["competitors"].values() if c["headlines"])
+        print(f"Read {n} of {len(res['snapshot']['competitors'])} competitors. Wrote {Path(a.out_dir) / 'competitor-watch.md'} and competitors-draft.csv ({len(res['drafts'])} draft rows).")
     elif a.cmd == "check-asset":
         data = Path(a.data)
         prof = messaging.load_profile(data / "company" / "product-profile.json")

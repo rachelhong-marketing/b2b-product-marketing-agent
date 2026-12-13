@@ -1,0 +1,5 @@
+name,base_url,pages,feed,notes
+Clearline Data,https://clearline.example/,home:/;product:/product.html;pricing:/pricing.html;customers:/customers.html;blog:/blog.html,/feed.xml,Made-up sample site
+Datavault Pro,https://datavault.example/,home:/;product:/product.html;pricing:/pricing.html;customers:/customers.html;blog:/blog.html,/feed.xml,Made-up sample site
+Purestream,https://purestream.example/,home:/;product:/product.html;pricing:/pricing.html;customers:/customers.html;blog:/blog.html,/feed.xml,Made-up sample site
+Mergewise,https://mergewise.example/,home:/;product:/product.html,,Made-up sample site that asks not to be read
