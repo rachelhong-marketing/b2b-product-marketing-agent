@@ -83,6 +83,8 @@ def claims(parsed):
     seen, out = set(), []
     pool = [t for _, t in parsed["headings"]] + sentences(parsed["texts"])
     for s in pool:
+        if len(s.split()) < 4:
+            continue
         key = s.lower().rstrip(".")
         if key not in seen and CLAIM_RE.search(s):
             seen.add(key)
@@ -115,14 +117,27 @@ def audience(parsed):
     return sorted({m.group(1).lower() for m in AUDIENCE_RE.finditer(blob)})
 
 
-def customers(parsed):
+NOT_CUSTOMERS = {"facebook", "instagram", "youtube", "linkedin", "twitter", "x", "tiktok", "github", "slack", "google", "apple", "microsoft", "salesforce", "gartner", "forrester", "g2", "capterra", "trustradius", "idc"}
+STORY_WORDS = re.compile(r"\b(replaces?|scales?|how|why|story|case study|dashboard|report|platform|award|badge|quadrant|reduces?|saves?|cuts?|improves?|with|using|from|to)\b", re.I)
+
+
+def customers(parsed, own=""):
+    """Names from logo alt text. Short names only: a long phrase is a headline, not a customer. Social icons and the site's own name are dropped."""
     names = []
     for a in parsed["alts"]:
-        n = re.sub(r"(?i)\b(logo|customer)\b", "", a).strip(" -:")
-        if n:
-            names.append(n)
-    names += [t for lvl, t in parsed["headings"] if lvl == "h3"]
+        n = re.sub(r"(?i)\b(logo|customer|image|icon)\b", "", a).strip(" -:")
+        if not n or len(n.split()) > 4 or STORY_WORDS.search(n) or n.lower() in NOT_CUSTOMERS:
+            continue
+        if own and own.lower().split()[0] in n.lower():
+            continue
+        names.append(n)
     return sorted(set(names))
+
+
+def feed_link(html):
+    m = re.search(r"<link[^>]+type=[\"']application/(?:rss|atom)\+xml[\"'][^>]*>", html or "", re.I)
+    h = re.search(r"href=[\"']([^\"']+)", m.group(0)) if m else None
+    return h.group(1) if h else None
 
 
 def terms(parsed, extra=()):

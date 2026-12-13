@@ -198,3 +198,68 @@ class Run(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Moves(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import tempfile as tf
+        cls.tmp = tf.TemporaryDirectory()
+        watch.run(DATA, DATA / "market" / "competitor-sites.csv", cls.tmp.name, THEN, folder=DATA / "market" / "sites-previous")
+        watch.run(DATA, DATA / "market" / "competitor-sites.csv", cls.tmp.name, NOW)
+        cls.t = (Path(cls.tmp.name) / "positioning-moves.md").read_text(encoding="utf-8")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_open_ground_with_proof_is_suggested_with_the_proof(self):
+        self.assertIn('Lead with "Merge them', self.t)
+        self.assertIn("[p2]", self.t)
+
+    def test_a_claim_a_competitor_also_makes_is_not_a_lead(self):
+        self.assertIn('Stop leading with "Set up in under two weeks" on its own', self.t)
+        self.assertIn("Clearline Data also makes", self.t)
+
+    def test_no_claim_is_suggested_without_usable_proof(self):
+        import re
+        for m in re.finditer(r'\*\*\d+\. Lead with "(.*?)"', self.t):
+            body = self.t.split(m.group(0))[1].split("\n\n")[0]
+            self.assertRegex(body, r"\[p\d+\]")
+
+    def test_changes_and_go_to_market_sections(self):
+        for s in ("React to competitors that changed their message", "A different first step", "A free option exists", "Angle 1", "What this does not tell you"):
+            self.assertIn(s, self.t)
+
+    def test_every_move_leaves_the_decision_to_a_person(self):
+        self.assertIn("A product marketer accepts, changes or drops each one", self.t)
+        self.assertIn("A person confirms", self.t)
+
+    def test_nothing_read_gives_no_moves(self):
+        from productmarketing import moves, messaging
+        ctx = messaging.analyze(DATA, NOW)
+        empty = {"as_of": "2026-11-24", "competitors": {}}
+        self.assertIn("nothing to base moves on", moves.build(ctx, empty, {}, {"everyone": [], "n": 0}, {}, watch.tag_claims))
+
+
+class Extractor(unittest.TestCase):
+    def test_customer_names_skip_headlines_and_social_icons(self):
+        p = {"alts": ["Allianz logo", "A global biotech company replaces Informatica IDQ and scales data quality", "Instagram", "Atlas Capital"], "headings": []}
+        self.assertEqual(X.customers(p, "Ataccama"), ["Allianz", "Atlas Capital"])
+
+    def test_the_sites_own_name_is_not_a_customer(self):
+        self.assertEqual(X.customers({"alts": ["Ataccama logo", "Pinecrest Health"]}, "Ataccama"), ["Pinecrest Health"])
+
+    def test_bare_numbers_are_not_claims(self):
+        p = {"headings": [("h2", "80+")], "texts": ["Over 150 connectors for every system you run today."]}
+        self.assertEqual(X.claims(p), ["Over 150 connectors for every system you run today."])
+
+    def test_feed_link_is_found_in_the_page(self):
+        self.assertEqual(X.feed_link('<head><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml"></head>'), "/blog/rss.xml")
+        self.assertIsNone(X.feed_link("<head></head>"))
+
+    def test_unreachable_pricing_page_is_not_reported_as_no_price(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as out:
+            watch.run(DATA, DATA / "market" / "competitor-sites.csv", out, NOW, folder=DATA / "market" / "sites-previous")
+            self.assertIn("no pricing page found at the address listed", (Path(out) / "competitor-watch.md").read_text(encoding="utf-8"))

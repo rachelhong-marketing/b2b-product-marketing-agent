@@ -84,8 +84,11 @@ def fetch_live(site, delay=3.0):
         pages.append({"kind": kind, "url": url, "status": "ok" if code == 200 and html else ("missing" if code == 404 else "failed"), "html": html or ""})
         time.sleep(delay)
     feed = None
-    if site["feed"]:
-        furl = urljoin(site["base_url"], site["feed"].lstrip("/"))
+    from .watch_extract import feed_link
+    found = next((feed_link(pg["html"]) for pg in pages if pg["html"] and feed_link(pg["html"])), None)
+    feed_path = site["feed"] or found
+    if feed_path:
+        furl = urljoin(site["base_url"], feed_path)
         if rp.can_fetch(UA_TOKEN, furl):
             code, feed = _get(furl)
             feed = feed if code == 200 else None

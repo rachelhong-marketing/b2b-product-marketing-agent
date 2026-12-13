@@ -6,12 +6,12 @@ from datetime import date
 from pathlib import Path
 
 from . import watch as watchmod
-from . import battlecards, check as checkmod, decisions as decmod, export, fieldguides, launches, messaging, onesheets, playbook, proofs as proofmod, research, reviews, voice
+from . import battlecards, check as checkmod, decisions as decmod, decks, export, fieldguides, messaging, onesheets, playbook, proofs as proofmod, research, voice
 from .util import slug
 
 
 def write_assets(ctx, out, data, only=None):
-    """Battlecards, field guides, one-sheet drafts, the playbook outline and launch triage. `only` limits it to some kinds. Returns the files written."""
+    """Battlecards, field guides, one-sheet drafts, the playbook outline. `only` limits it to some kinds. Returns the files written."""
     out = Path(out)
     written = []
 
@@ -29,6 +29,8 @@ def write_assets(ctx, out, data, only=None):
             put(f"field-guides/{slug(pr['name'])}.md", fieldguides.build(ctx, pr))
         if want("onesheets"):
             put(f"one-sheets/{slug(pr['name'])}.md", onesheets.build(ctx, pr))
+        if want("decks"):
+            put(f"pitch-decks/{slug(pr['name'])}.md", decks.build(ctx, pr))
     if want("playbook"):
         put("playbook-outline.md", playbook.build(ctx))
     if want("research"):
@@ -37,11 +39,6 @@ def write_assets(ctx, out, data, only=None):
     copy = voice.load_copy(data)
     if want("voice") and (copy or only is not None):
         put("voice-guide.md", voice.build(ctx, copy, voice.load_terms(data)))
-    rows = launches.load(data)
-    if rows and want("reviews"):
-        put("launch-reviews.md", reviews.render(ctx, rows, reviews.load(data), launches.load_decisions(data)))
-    if rows and want("launches"):
-        put("launch-triage.md", launches.render(ctx, rows, launches.load_decisions(data)))
     return written
 
 
@@ -78,9 +75,9 @@ def main(argv=None):
     pr = sub.add_parser("proofs", help="show the proof-point register and what is usable")
     pr.add_argument("--data", required=True)
     pr.add_argument("--as-of")
-    for nm, hlp in (("battlecards", "one internal page per competitor"), ("fieldguides", "one page per buyer persona"), ("onesheets", "one-sheet drafts per persona"),
-                    ("playbook", "sales playbook outline"), ("launches", "launch triage and plan skeletons"),
-                    ("research", "interview guide and survey question set, from the gaps in the evidence"), ("reviews", "post-launch review: goals against results"),
+    for nm, hlp in (("battlecards", "one internal page per competitor"), ("fieldguides", "one page per buyer persona"), ("onesheets", "one-sheet drafts per persona"), ("decks", "sales pitch deck outline per persona"),
+                    ("playbook", "sales playbook outline"),
+                    ("research", "interview guide and survey question set, from the gaps in the evidence"),
                     ("voice", "brand voice guide drafted from approved copy")):
         x = sub.add_parser(nm, help=hlp)
         x.add_argument("--data", required=True)
@@ -101,12 +98,6 @@ def main(argv=None):
     ca.add_argument("file")
     ca.add_argument("--data", required=True)
     ca.add_argument("--as-of")
-    dl = sub.add_parser("decide-launch", help="record a product marketer decision on a launch (only when a named person decides)")
-    dl.add_argument("--data", required=True)
-    dl.add_argument("--launch", required=True)
-    dl.add_argument("--decision", required=True, choices=launches.VALID)
-    dl.add_argument("--by", required=True)
-    dl.add_argument("--note", default="")
     d = sub.add_parser("decide", help="record a product marketer decision on a segment (only when a named person decides)")
     d.add_argument("--data", required=True)
     d.add_argument("--segment", required=True, help='for example "Retail, 1000-10000"')
@@ -126,7 +117,7 @@ def main(argv=None):
         res = voice.check(Path(a.file).read_text(encoding="utf-8"), ctx, voice.load_terms(a.data), voice.load_copy(a.data))
         print(checkmod.format_results(res))
         return 1 if any(l == "FAIL" for l, _ in res) else 0
-    elif a.cmd in ("battlecards", "fieldguides", "onesheets", "playbook", "launches", "research", "reviews", "voice"):
+    elif a.cmd in ("battlecards", "fieldguides", "onesheets", "decks", "playbook", "research", "voice"):
         ctx = messaging.analyze(a.data, _date(a.as_of))
         ctx["statement_parts"] = messaging.statement_parts(ctx)
         for rel in write_assets(ctx, a.out_dir, a.data, only={a.cmd}):
@@ -143,13 +134,6 @@ def main(argv=None):
         res = checkmod.check_asset(Path(a.file).read_text(encoding="utf-8"), prof, idx)
         print(checkmod.format_results(res))
         return 1 if any(l == "FAIL" for l, _ in res) else 0
-    elif a.cmd == "decide-launch":
-        try:
-            launches.add_decision(a.data, a.launch, a.decision, a.by, a.note)
-        except ValueError as e:
-            print(f"Not recorded: {e}")
-            return 1
-        print(f"Recorded: launch {a.launch} {a.decision} by {a.by}.")
     elif a.cmd == "icp":
         ctx = messaging.analyze(a.data, _date(a.as_of))
         print("\n".join(messaging.icp_lines(ctx)))

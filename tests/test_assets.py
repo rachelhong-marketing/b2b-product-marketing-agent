@@ -4,7 +4,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from productmarketing import battlecards, check, cli, decisions, fieldguides, launches, messaging, onesheets, personas, playbook, proofs
+from productmarketing import battlecards, check, cli, decisions, fieldguides, messaging, onesheets, personas, playbook, proofs
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "sample-data"
@@ -109,53 +109,6 @@ class OneSheets(unittest.TestCase):
         self.assertTrue(any("revolutionary" in m for _, m in check.check_asset(bad, prof, c["proofs"])))
 
 
-class Launches(unittest.TestCase):
-    def rows(self):
-        return {r["launch_id"]: r for r in launches.load(DATA)}
-
-    def test_scoring_and_suggested_path(self):
-        r = self.rows()
-        self.assertEqual(launches.score(r["L1"])["path"], "market launch")
-        self.assertEqual(launches.score(r["L1"])["total"], 13)
-        self.assertEqual(launches.score(r["L3"])["path"], "no launch")
-        l4 = launches.score(r["L4"])
-        self.assertEqual((l4["path"], l4["answered"], len(l4["missing"])), ("sales launch", 5, 2))
-
-    def test_too_few_answers_is_undetermined_not_guessed(self):
-        s = launches.score(dict(customers_impacted="many", customer_ask="large"))
-        self.assertEqual(s["path"], "undetermined")
-
-    def test_high_points_without_revenue_impact_is_not_a_market_launch(self):
-        row = dict(customers_impacted="many", customer_ask="large", value_to_prospects="high", differentiation="high", revenue_impact="low", usage_impact="high", roadmap_fit="yes")
-        self.assertEqual(launches.score(row)["path"], "sales launch")
-
-    def test_review_date_is_180_days_after_the_target(self):
-        self.assertEqual(launches.review_date(dict(target_date="2027-02-15")), "2027-08-14")
-        self.assertIn("[MISSING", launches.review_date(dict(target_date="soon")))
-
-    def test_plan_checks_proof_on_the_linked_claims(self):
-        c = ctx_for(TODAY)
-        t = launches.render(c, launches.load(DATA), {})
-        self.assertIn('needs 2. Not usable: p6 (expired 2026-09-30)', t)
-        early = launches.render(ctx_for(EARLY), launches.load(DATA), {})
-        self.assertNotIn("needs 2", early.split("## Made-up: review queue")[0])
-
-    def test_decisions_need_a_name_and_a_valid_choice(self):
-        with tempfile.TemporaryDirectory() as d:
-            with self.assertRaises(ValueError):
-                launches.add_decision(d, "L1", "maybe", "Sam")
-            with self.assertRaises(ValueError):
-                launches.add_decision(d, "L1", "market", " ")
-            launches.add_decision(d, "L1", "sales", "Sam", "start small", on="2026-11-25")
-            t = launches.render(ctx_for(), launches.load(DATA), launches.load_decisions(d))
-            self.assertIn("Decision: sales (Sam, 2026-11-25)", t)
-            self.assertIn("Decision: [needs product marketer decision]", t)
-
-    def test_the_cli_refuses_an_unnamed_launch_decision(self):
-        with tempfile.TemporaryDirectory() as d:
-            self.assertEqual(cli.main(["decide-launch", "--data", d, "--launch", "L1", "--decision", "market", "--by", " "]), 1)
-            self.assertEqual(cli.main(["decide-launch", "--data", d, "--launch", "L1", "--decision", "market", "--by", "Sam"]), 0)
-
 
 class Playbook(unittest.TestCase):
     def test_lists_confirmed_segments_and_points_to_the_other_documents(self):
@@ -181,14 +134,14 @@ class Build(unittest.TestCase):
             cli.build(DATA, b, TODAY)
             fa = sorted(p.relative_to(a).as_posix() for p in Path(a).rglob("*") if p.is_file())
             self.assertEqual(fa, sorted(p.relative_to(b).as_posix() for p in Path(b).rglob("*") if p.is_file()))
-            for need in ("battlecards/clearline-data.md", "field-guides/data-leader.md", "one-sheets/finance-leader.md", "playbook-outline.md", "launch-triage.md",
+            for need in ("battlecards/clearline-data.md", "field-guides/data-leader.md", "one-sheets/finance-leader.md", "pitch-decks/data-leader.md", "playbook-outline.md",
                          "positioning-and-messaging.md", "positioning.json", "brand-profile.json"):
                 self.assertIn(need, fa)
             for rel in fa:
                 self.assertEqual((Path(a) / rel).read_text(), (Path(b) / rel).read_text(), rel)
 
     def test_single_asset_commands_write_only_that_asset(self):
-        for cmd, folder_or_file in (("battlecards", "battlecards"), ("fieldguides", "field-guides"), ("onesheets", "one-sheets"), ("playbook", "playbook-outline.md"), ("launches", "launch-triage.md")):
+        for cmd, folder_or_file in (("battlecards", "battlecards"), ("fieldguides", "field-guides"), ("onesheets", "one-sheets"), ("playbook", "playbook-outline.md")):
             with tempfile.TemporaryDirectory() as d:
                 self.assertEqual(cli.main([cmd, "--data", str(DATA), "--out-dir", d, "--as-of", "2026-11-24"]), 0)
                 top = {p.relative_to(d).parts[0] for p in Path(d).rglob("*") if p.is_file()}
@@ -202,3 +155,27 @@ class Build(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Decks(unittest.TestCase):
+    def test_deck_has_nine_slides_and_leaves_the_words_to_a_person(self):
+        from productmarketing import decks
+        c = ctx_for()
+        t = decks.build(c, c["personas"][0])
+        self.assertEqual(t.count("## Slide "), 9)
+        self.assertIn("[MISSING: written by a person]", t)
+        self.assertIn("[MISSING: an approved customer story or quote]", t)
+
+    def test_deck_uses_only_proof_usable_today(self):
+        from productmarketing import decks
+        c = ctx_for()
+        for p in c["personas"]:
+            t = decks.build(c, p)
+            import re
+            for pid in re.findall(r"\[(p\d+)\]", t):
+                self.assertEqual(c["proofs"][pid]["state"], "valid", pid)
+
+    def test_decks_command_writes_only_decks(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(cli.main(["decks", "--data", str(DATA), "--out-dir", d, "--as-of", "2026-11-24"]), 0)
+            self.assertEqual({p.relative_to(d).parts[0] for p in Path(d).rglob("*") if p.is_file()}, {"pitch-decks"})

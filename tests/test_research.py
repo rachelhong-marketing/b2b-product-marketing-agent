@@ -4,7 +4,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from productmarketing import cli, launches, messaging, research, reviews, voice
+from productmarketing import cli, messaging, research, voice
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "sample-data"
@@ -74,43 +74,6 @@ class Research(unittest.TestCase):
         self.assertIn("[MISSING: who sends it", t)
 
 
-class Reviews(unittest.TestCase):
-    def test_status_for_higher_and_lower_is_better(self):
-        self.assertEqual(reviews.status(100, 130, "higher")[0], "met")
-        self.assertEqual(reviews.status(100, 60, "higher")[0], "partly met")
-        self.assertEqual(reviews.status(100, 40, "higher")[0], "missed")
-        self.assertEqual(reviews.status(40, 30, "lower")[0], "met")
-        self.assertEqual(reviews.status(40, 52, "lower")[0], "partly met")
-        self.assertEqual(reviews.status(40, 90, "lower")[0], "missed")
-        self.assertEqual(reviews.status(None, 5, "higher")[0], "no result yet")
-
-    def test_the_review_compares_goals_with_results_and_leaves_lessons_open(self):
-        t = reviews.render(ctx_for(), launches.load(DATA), reviews.load(DATA), launches.load_decisions(DATA))
-        self.assertIn("| Pipeline sourced (dollars) | 400000 | 520000 | 130% | met |", t)
-        self.assertIn("| Support tickets about merges per month | 40 | 52 | 77% (lower is better) | partly met |", t)
-        self.assertIn("Review date reached.", t)
-        self.assertIn("not proof that the launch caused", t)
-        self.assertIn("What worked: [MISSING", t)
-        self.assertIn("Decision: [MISSING: continue, adjust or stop", t)
-
-    def test_launches_without_a_decision_or_results_are_not_reviewed(self):
-        t = reviews.render(ctx_for(), launches.load(DATA), reviews.load(DATA), launches.load_decisions(DATA))
-        self.assertNotIn("(L1)", t)
-
-    def test_an_early_review_is_marked_early(self):
-        rows = [dict(launch_id="L1", name="X", target_date="2027-02-15", claims="d1")]
-        res = [dict(launch_id="L1", goal_metric="m", goal_value="10", actual_value="5", direction="higher", measured_on="2026-11-01", source="s")]
-        t = reviews.render(ctx_for(), rows, res, {})
-        self.assertIn("Not due until 2027-08-14", t)
-        self.assertIn("[needs product marketer decision]", t)
-
-    def test_missing_results_are_flagged_not_filled(self):
-        rows = [dict(launch_id="L1", name="X", target_date="2027-02-15", claims="d1")]
-        res = [dict(launch_id="L1", goal_metric="m", goal_value="10", actual_value="", direction="", measured_on="", source="")]
-        t = reviews.render(ctx_for(), rows, res, {})
-        self.assertIn("[MISSING: result]", t)
-        self.assertIn("no result yet", t)
-
 
 class Voice(unittest.TestCase):
     def test_guide_describes_the_approved_copy_and_warns_about_a_thin_sample(self):
@@ -162,12 +125,12 @@ class Build(unittest.TestCase):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             cli.build(DATA, a, TODAY)
             cli.build(DATA, b, TODAY)
-            for rel in ("research/interview-guide.md", "research/survey.md", "launch-reviews.md", "voice-guide.md"):
+            for rel in ("research/interview-guide.md", "research/survey.md", "voice-guide.md"):
                 self.assertTrue((Path(a) / rel).exists(), rel)
                 self.assertEqual((Path(a) / rel).read_text(), (Path(b) / rel).read_text(), rel)
 
     def test_single_commands_write_only_their_own_output(self):
-        for cmd, expect in (("research", {"research"}), ("reviews", {"launch-reviews.md"}), ("voice", {"voice-guide.md"})):
+        for cmd, expect in (("research", {"research"}), ("voice", {"voice-guide.md"})):
             with tempfile.TemporaryDirectory() as d:
                 self.assertEqual(cli.main([cmd, "--data", str(DATA), "--out-dir", d, "--as-of", "2026-11-24"]), 0)
                 self.assertEqual({p.relative_to(d).parts[0] for p in Path(d).rglob("*") if p.is_file()}, expect, cmd)

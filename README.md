@@ -30,10 +30,9 @@ Export these from your own systems as CSV files (names removed) and put them in 
 | Target account list | The accounts sales and marketing are going after | Your CRM or ABM tool |
 | Sales notes | Short notes from sales about why deals were won or lost | Sales team |
 | Customer interviews | Notes from customer and prospect calls: who they are, their pain, what they asked | Interview notes, call recordings |
-| Competitor claims | What competitors say publicly about themselves. `watch` reads their public pages and drafts rows for you to confirm | Their websites, or the `watch` command |
+| Competitor claims | What competitors say publicly about themselves. `watch` reads their public pages, suggests positioning moves and drafts rows for you to confirm | Their websites, or the `watch` command |
 | Proof points | Each claim you want to make, its source, who approved it, and when it expires | Product marketer |
 | Product profile | Your differentiators, buyer types, topics and words to avoid | Product marketer |
-| Launch requests and results (optional) | Planned launches with seven yes/no answers, and goals vs. actual for past launches | Product marketer |
 | Approved copy and word list (optional) | Published copy you're happy with, and words to use and avoid | Brand and content team |
 
 ### What you get back
@@ -47,10 +46,10 @@ Export these from your own systems as CSV files (names removed) and put them in 
 | Battlecards | One page per competitor, for sales, from public information | [Battlecard](docs/examples/battlecard-clearline-data.md) |
 | Competitor watch | What competitors' public pages say now, what changed since the last look, how the category talks, and draft rows for the competitor list | [Competitor watch](docs/examples/competitor-watch.md) |
 | One-sheets | A customer-facing page using only approved, in-date proof | [One-sheet](docs/examples/one-sheet-data-leader.md) |
-| Launch triage | A market launch, sales launch or no launch suggestion, with the points behind it | [Launch triage](docs/examples/launch-triage.md) |
+| Sales pitch deck outline | Nine slides per buyer type: their problem in their words, what it costs, the approach, proof, a comparison slide, a customer story slot and the next step. The words are left for a person | [Pitch deck](docs/examples/pitch-deck-data-leader.md) |
+| Positioning and go-to-market moves | From competitors' public pages and your proof: which claim to lead with, which to stop leading with, angles to test, and go-to-market changes to consider. Each is an option with its evidence | [Positioning moves](docs/examples/positioning-moves.md) |
 | Sales playbook outline | The confirmed customer, buyers, messages and objections, ready for sales to fill in | [Playbook](docs/examples/playbook-outline.md) |
 | Interview guide and survey | Questions that fill the gaps in your evidence | [Interview guide](docs/examples/interview-guide.md) and [survey](docs/examples/survey.md) |
-| Post-launch review | Goals vs. actual results, with the lessons left for a person | [Launch review](docs/examples/launch-reviews.md) |
 | Brand voice guide | Patterns found in your approved copy, and a check for new drafts | [Voice guide](docs/examples/voice-guide.md) |
 | Files for steps 2 and 3 | `positioning.json` and `brand-profile.json`, which the next tools read | [Hand-off](#hand-off-to-the-next-steps) |
 
@@ -80,17 +79,16 @@ It does not replace the product marketer. The ideal customer profile, the final 
 | Positioning and messaging document, with ICP hypotheses | `build` | Deals, target accounts, sales notes, interviews, competitors, proof register | The ICP decision, the positioning sentences, approvals |
 | Persona field guides | `fieldguides` | Interviews, deals, pillars, usable proof | The message for each persona, first-call questions |
 | One-sheet drafts (external) | `onesheets` | Approved pillars and usable proof only | Headline, problem, customer quote, call to action |
-| Competitor watch (internal) | `watch` | Competitors' public pages (saved copies, or `--live`), your last snapshot, your own claims, `market/tag-cues.json`, a hand-kept social log | Confirm each draft row, the tags and the price tier; look up social posts and ads by hand |
+| Sales pitch deck outlines | `decks` | Interview pains, usable proof, pillars, public competitor claims | Slide wording, customer story, call to action, objection responses |
+| Competitor watch and positioning moves (internal) | `watch` | Competitors' public pages (saved copies, or `--live`), your last snapshot, your own claims and proof, `market/tag-cues.json`, a hand-kept social log | Accept or drop each suggested move; confirm each draft row, the tags and the price tier; look up social posts and ads by hand |
 | Battlecards (internal) | `battlecards` | Public competitor claims, your deals and sales notes | Strengths, how to handle them, from sales |
-| Launch triage and plan skeletons | `launches` | Seven answers per launch request, linked claims | The answers, the market or sales launch decision, measurement goals |
 | Sales playbook outline | `playbook` | The confirmed ICP, personas, pillars, objections | The talk tracks, handoff rules |
 | Interview guide and survey question set | `research` | The gaps in the evidence: thin personas, claims without proof, undecided segments, objections, competitors with no strengths | Who to talk to, edits to the questions, the answers |
-| Post-launch review | `reviews` | Launch goals and results, the decision, the proof behind the claims | What worked, what did not, the decision |
 | Brand voice guide (draft) | `voice` | Your approved copy, voice note, avoid list and terminology | Which patterns are the voice, before-and-after examples |
 | Asset check | `check-asset` | The proof register and your avoid list | Fixes |
 | Voice check | `voice-check` | The voice guide inputs | Fixes |
 
-In terms of what a product marketing team does: it supports **positioning** (personas, differentiation, field guides, one-sheets), **market intelligence** (win and loss counts, gaps, battlecards) and **launches** (triage and plan skeletons), and it drafts the skeleton for **enablement** (the playbook outline). The research plan and the post-launch review support the feedback loop. It does not make decks, training courses, demos or email nurtures, and it does not send surveys or run interviews. Examples of each output are in `docs/examples/`.
+In terms of what a product marketing team does: it supports **positioning** (personas, differentiation, field guides, one-sheets), **market intelligence** (win and loss counts, gaps, battlecards, competitor watch) and **go-to-market** (competitor watch, positioning moves), and it drafts the skeleton for **enablement** (one-sheets, sales pitch deck outlines and the playbook outline). The research plan supports the feedback loop. It does not design slides, make training courses, demos or email nurtures, and it does not send surveys or run interviews. Examples of each output are in `docs/examples/`.
 
 ## What it does
 
@@ -112,17 +110,15 @@ python3 -m productmarketing check output/positioning-and-messaging.md --profile 
 python3 -m productmarketing icp --data sample-data
 python3 -m productmarketing proofs --data sample-data --as-of 2026-11-24
 python3 -m productmarketing watch --data sample-data --out-dir output/watch --as-of 2026-11-24
+python3 -m productmarketing decks --data sample-data --out-dir output --as-of 2026-11-24
 python3 -m productmarketing battlecards --data sample-data --out-dir output --as-of 2026-11-24
 python3 -m productmarketing fieldguides --data sample-data --out-dir output --as-of 2026-11-24
 python3 -m productmarketing onesheets --data sample-data --out-dir output --as-of 2026-11-24
-python3 -m productmarketing launches --data sample-data --out-dir output --as-of 2026-11-24
 python3 -m productmarketing playbook --data sample-data --out-dir output --as-of 2026-11-24
 python3 -m productmarketing research --data sample-data --out-dir output --as-of 2026-11-24
-python3 -m productmarketing reviews --data sample-data --out-dir output --as-of 2026-11-24
 python3 -m productmarketing voice --data sample-data --out-dir output --as-of 2026-11-24
 python3 -m productmarketing voice-check my-draft.md --data sample-data
 python3 -m productmarketing check-asset output/one-sheets/data-leader.md --data sample-data --as-of 2026-11-24
-python3 -m productmarketing decide-launch --data my-data --launch L1 --decision market --by "Your Name"
 python3 -m productmarketing decide --data my-data --segment "Retail, 1000-10000" --decision confirmed --by "Your Name"
 python3 -m unittest discover -s tests
 ```
@@ -145,12 +141,9 @@ See [docs/data-guide.md](docs/data-guide.md) for columns and how to export each 
 | `market/social-log.csv` | Optional. Posts and ads a person found by hand: competitor, date, channel, topic, claim or offer, link |
 | `company/product-profile.json` | Differentiators, personas, content topics, words to avoid |
 | `company/proof-points.csv` | The proof-point register |
-| `launches/launch-requests.csv` | Launch requests with the seven triage answers and the claims each rests on |
-| `launches/launch-results.csv` | Goals and results for launches that have run |
 | `company/approved-copy/` | Copy that is already approved and published (for the voice guide) |
 | `company/terminology.csv` | Words to use and not use (for the voice guide and check) |
 | `decisions/icp-decisions.csv` | The product marketer's ICP decisions (written by `decide`) |
-| `decisions/launch-decisions.csv` | The product marketer's launch decisions (written by `decide-launch`) |
 
 ## Example output
 
@@ -222,9 +215,7 @@ If the ICP is still a DRAFT, the exported files say so. A test loads the exporte
 - **One-sheets are for customers, so they are stricter.** The body carries no interview counts or internal research, only proof points that are usable today. `check-asset` fails a one-sheet that breaks this.
 - **Battlecards are internal and use public information about competitors only.** What a competitor is good at and how to handle them are left [MISSING] for sales to supply.
 - **The research plan invents no findings.** It says where evidence is thin and drafts neutral questions. Consent, quoting rules and any offer to participants are for the product marketer and company policy.
-- **A launch review shows what was measured, not what caused it.**
 - **The voice guide describes patterns in approved copy.** A thin sample is labeled. The product marketer decides which patterns are the voice, and the before-and-after examples are left for a person to write.
-- **Launch triage is a suggestion.** It shows the points behind it, marks unanswered questions, and a person records the decision.
 - **A target list is not proof of fit.** It reflects how the list was built. The document compares it with wins before anyone relies on it.
 - **Small groups are not ranked.** A segment needs 5 closed deals and 3 wins. Sales notes are counted by segment and show how many reps said it.
 - **Scores compare options in one run.** They are not forecasts, and a few deals move them a lot.
@@ -239,8 +230,8 @@ If the ICP is still a DRAFT, the exported files say so. A test loads the exporte
 .claude/agents/product-marketing-agent.md   the agent
 prompts/refresh.md                          refresh prompt
 productmarketing/                           icp, accounts, sales, decisions, proofs, personas, messaging, battlecards,
-                                            fieldguides, onesheets, launches, playbook, research, reviews, voice, export, check, cli
-sample-data/                                made-up deals, accounts, notes, interviews, competitors, proof points, launches and results, approved copy, decisions
+                                            fieldguides, onesheets, decks, playbook, research, voice, watch, moves, export, check, cli
+sample-data/                                made-up deals, accounts, notes, interviews, competitors, proof points, approved copy, decisions
 docs/                                       data guide, example outputs (docs/examples), agent spec
 tests/                                      83 tests
 ```

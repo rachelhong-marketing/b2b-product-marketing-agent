@@ -51,7 +51,7 @@ Read on 2026-11-24. Public pages only. Everything below is a draft for a product
 - **Calls to action:** Get a quote, Book a demo
 - **Proof it shows:** badges and certifications: G2, High Performer; customers named: Harbor Bank, Maple Insurance, Orchard Retail, Pinecrest Health
 - **Pricing:** published: $15,000, $2,000 per month
-- **Content:** 3 posts in the last 90 days (of 3 known); latest: "Dealing with duplicates in the new year"
+- **Content:** 3 posts in the last 90 days (of 3 dated posts found); latest: "Dealing with duplicates in the new year"
 
 ### Datavault Pro
 
@@ -61,17 +61,17 @@ Read on 2026-11-24. Public pages only. Everything below is a draft for a product
 - **Calls to action:** Contact sales, See the platform
 - **Proof it shows:** badges and certifications: SOC 2; customers named: Atlas Capital, Meridian Insurance
 - **Pricing:** contact sales
-- **Content:** 1 posts in the last 90 days (of 1 known); latest: "Audit readiness in 2027"
+- **Content:** 1 posts in the last 90 days (of 1 dated posts found); latest: "Audit readiness in 2027"
 
 ### Purestream
 
 - **Headline:** Real-time data pipelines for revenue teams
 - **Who it says it is for:** revenue teams
-- **Claims on its pages:** "Over 150 connectors." (product) | "Cuts sync errors by 60% for most teams." (product) | "Free plan for up to 1,000 records." (pricing) | "Team plan $499 per month." (pricing)
+- **Claims on its pages:** "Cuts sync errors by 60% for most teams." (product) | "Free plan for up to 1,000 records." (pricing) | "Team plan $499 per month." (pricing)
 - **Calls to action:** Start free trial, See how it works
 - **Proof it shows:** badges and certifications: none seen; customers named: Juniper Retail, Kestrel Pay, Larkspur Clinics
 - **Pricing:** published: $499 per month; free trial or plan offered
-- **Content:** 4 posts in the last 90 days (of 4 known); latest: "Real-time sync explained"
+- **Content:** 4 posts in the last 90 days (of 4 dated posts found); latest: "Real-time sync explained"
 
 ### Mergewise
 
@@ -95,9 +95,9 @@ Based on 3 competitors read. A phrase counts as "everyone" when at least 2 use i
 | Merge them: one record per customer, without breaking reports | safe merge | none seen |
 | Find them: see how many duplicate records you have across systems | duplicate count | none seen |
 | Set up in under two weeks | fast setup | Clearline Data |
-| Works across customer relationship management (CRM), billing and support systems | cross-system | Purestream |
+| Works across customer relationship management (CRM), billing and support systems | cross-system | none seen |
 
-**Your differentiators no competitor page matched (possible white space, confirm it is true and that buyers care):** Keep them out: monitoring so duplicate records don't come back | Merge them: one record per customer, without breaking reports | Find them: see how many duplicate records you have across systems
+**Your differentiators no competitor page matched (possible white space, confirm it is true and that buyers care):** Keep them out: monitoring so duplicate records don't come back | Merge them: one record per customer, without breaking reports | Find them: see how many duplicate records you have across systems | Works across customer relationship management (CRM), billing and support systems
 
 Matching uses phrase cues in `market/tag-cues.json`. A person maintains them, so read the matches.
 

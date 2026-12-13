@@ -35,7 +35,7 @@ def collect(fetched, as_of):
                 rec["words"] = p["words"]
                 if p["words"] < 80:
                     thin.append(pg["url"])
-                h1 = next((t for lvl, t in p["headings"] if lvl == "h1"), p["title"])
+                h1 = next((t for lvl, t in p["headings"] if lvl == "h1"), p["title"]).split(" | ")[0].replace("|", "/")
                 headlines.append({"page": pg["kind"], "url": pg["url"], "h1": h1, "title": p["title"], "meta": p["meta"]})
                 for c in X.claims(p):
                     if c not in [x["text"] for x in all_claims]:
@@ -48,7 +48,7 @@ def collect(fetched, as_of):
                 if pg["kind"] == "pricing":
                     price = X.pricing(p)
                 if pg["kind"] == "customers":
-                    names = X.customers(p)
+                    names = X.customers(p, name)
                 if pg["kind"] == "blog":
                     blog_parsed = p
             pages.append(rec)
@@ -208,14 +208,15 @@ def render(snap, changes, cmap, own, cues, drafts, social, existing):
             L += [f"### {name}", "", "Nothing was read.", ""]
             continue
         pr = c["pricing"]
-        price = ("published: " + ", ".join(pr["prices"][:3])) if pr["published"] else ("contact sales" if pr["contact_sales"] else "not seen")
+        has_pricing_page = any(p["kind"] == "pricing" and p["status"] == "ok" for p in c["pages"])
+        price = ("published: " + ", ".join(pr["prices"][:3])) if pr["published"] else ("contact sales" if pr["contact_sales"] else ("pricing page read, no price shown" if has_pricing_page else "no pricing page found at the address listed"))
         L += [f"### {name}", "", f"- **Headline:** {c['headlines'][0]['h1']}",
               f"- **Who it says it is for:** {', '.join(c['audience']) or 'not stated in headlines'}",
               f"- **Claims on its pages:** " + (" | ".join(f"\"{x['text'][:110]}\" ({x['page']})" for x in c["claims"][:5]) or "none found"),
               f"- **Calls to action:** {', '.join(c['ctas']) or 'none found'}",
               f"- **Proof it shows:** badges and certifications: {', '.join(c['badges']) or 'none seen'}; customers named: {', '.join(c['customers']) or 'none seen'}",
               f"- **Pricing:** {price}{'; free trial or plan offered' if pr['free_option'] else ''}",
-              f"- **Content:** {c['posts']['count_90d']} posts in the last 90 days (of {c['posts']['known']} known)" + (f"; latest: \"{c['posts']['latest'][0]['title']}\"" if c["posts"]["latest"] else ""), ""]
+              "- **Content:** " + (f"{c['posts']['count_90d']} posts in the last 90 days (of {c['posts']['known']} dated posts found)" + f"; latest: \"{c['posts']['latest'][0]['title']}\"" if c["posts"]["known"] else "no dated posts found, so cadence is unknown. Add the blog's RSS feed to competitor-sites.csv, or check by hand"), ""]
     L += ["## How the category talks", ""]
     if cmap["n"] < 2:
         L += ["Too few competitors were read to compare.", ""]
@@ -270,11 +271,15 @@ def run(data, sites_csv, out, as_of, mode="folder", folder=None, delay=3.0, prev
     existing = read_csv_rows(data / "market" / "competitors.csv") if (data / "market" / "competitors.csv").exists() else []
     from . import messaging
     prof = messaging.load_profile(data / "company" / "product-profile.json")
+    ctx = messaging.analyze(data, as_of)
     own = prof["differentiators"]
     cmap = category_map(snap, [d["claim"] for d in own], [t for d in own for t in d["tags"]])
     drafts = draft_rows(snap, cues, existing)
     social = load_social(data)
     out.mkdir(parents=True, exist_ok=True)
+    if ctx is not None:
+        from . import moves
+        (out / "positioning-moves.md").write_text(moves.build(ctx, snap, changes, cmap, cues, tag_claims), encoding="utf-8")
     (out / "competitor-watch.md").write_text(render(snap, changes, cmap, own, cues, drafts, social, existing), encoding="utf-8")
     write_drafts(out / "competitors-draft.csv", drafts)
     write_social_template(out / "social-log-template.csv")

@@ -26,14 +26,6 @@ A target list reflects the filters used to build it. The document shows what the
 
 `deal_id, rep_id, note_type, note, date`. `note_type` is why-won, why-lost, objection, trigger or other. Link every note to a `deal_id` from `deals.csv`, so notes can be counted by segment. Use rep ids, not names. Keep each note to one sentence. Mark made-up notes as made-up.
 
-## `launches/launch-requests.csv` (new products or features waiting for a launch decision)
-
-`launch_id, name, requested_by, target_date, claims, customers_impacted, customer_ask, value_to_prospects, differentiation, revenue_impact, usage_impact, roadmap_fit, notes`. Answers use few, some, many (customers_impacted); small, medium, large (customer_ask); low, medium, high (the next four); and no, partly, yes (roadmap_fit). `claims` is a list of differentiator ids separated by semicolons, so the plan can check their proof. `target_date` is YYYY-MM-DD and sets the 180-day review date. Leave an answer blank if it is unknown. Fewer than 5 answers means the result is undetermined.
-
-## `launches/launch-results.csv` (goals and results for launches that have run)
-
-`launch_id, goal_metric, goal_value, actual_value, direction, measured_on, source, notes`. One row per goal. `direction` is higher (more is better, the default) or lower. Give the source of every result. A result is what was measured, not proof the launch caused it. The review counts a goal as met at 100% or more of target, partly met from 50%, and missed below that (for "lower is better" goals: met at or under target, partly met up to 1.5 times the target).
-
 ## `company/approved-copy/` and `company/terminology.csv` (for the brand voice guide)
 
 Put copy that is already approved and published in `approved-copy/` as `.md` or `.txt` files, one piece each. Under 1,000 words the guide labels the sample thin. `terminology.csv` has `use, dont_use, note`. Mark made-up copy as made-up.
@@ -61,13 +53,21 @@ Name, the claim from their own site, tags you assign (semicolon separated, the s
 
 `segment, decision, decided_by, date, note`. Written by `decide`. `decision` is confirmed, rejected or watch. The latest row for a segment wins. Until at least one segment is confirmed, every output says the ICP is a DRAFT.
 
-## Launch triage points
-
-Each of the seven answers is worth 0, 1 or 2 points. 9 or more points with a medium or high revenue impact suggests a market launch (marketing direct to customers). 5 to 8 suggests a sales launch (internal enablement and communication). Fewer suggests no launch. This is a suggestion. The product marketer decides.
-
 ## How the scores work
 
 - **Segment score:** win rate 35%, average contract value 25%, speed to close 20%, 12-month retention 20%. Each part is scaled across the ranked segments in the same run. A segment needs 5 closed deals and 3 wins to be ranked.
 - **Pillar score:** no tracked competitor makes the claim 40% (0.5 if one does, 0 if two or more do), customers mention the pain it answers 35%, usable proof on file 25% (2 usable proof points is full marks).
 
 Scores compare options within one run. They are not forecasts.
+
+## `market/competitor-sites.csv` (competitors to watch)
+
+`name, base_url, pages, feed, notes`. `pages` is a list like `home:/;product:/platform;pricing:/pricing;blog:/blog`. `feed` is optional: the blog's RSS address. If it is empty, the watch looks for one in the page.
+
+## `market/tag-cues.json`
+
+One entry per differentiator tag, listing phrases that show a competitor makes a matching claim. A person keeps it up to date.
+
+## `market/social-log.csv` (optional)
+
+`competitor, date, channel, topic, claim_or_offer, link`. Posts and ads a person found by hand.
