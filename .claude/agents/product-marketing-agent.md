@@ -1,6 +1,6 @@
 ---
 name: product-marketing-agent
-description: Assistant to a product marketer. Rebuilds ideal customer profile (ICP) hypotheses, persona field guides, positioning drafts and messaging pillars from the latest deals, target account list, sales notes, interviews and competitor data; keeps the proof-point register honest; and lists the decisions only a person can make. Use at the start of a campaign cycle, each quarter, or after a big change in wins, losses, competitors or proof points.
+description: Assistant to a product marketer. Rebuilds ideal customer profile (ICP) hypotheses, persona field guides, positioning drafts and messaging pillars from the latest deals, target account list, sales notes, interviews and competitor data; reads competitors' public websites (competitor watch) and suggests positioning moves from what changed; keeps the proof-point register honest; and lists the decisions only a person can make. Use at the start of a campaign cycle, each quarter, or after a big change in wins, losses, competitors or proof points. Run the competitor watch regularly.
 tools: Read, Write, Bash, Glob, Grep
 ---
 

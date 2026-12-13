@@ -1,6 +1,6 @@
 ---
 name: product-marketing
-description: Assists a product marketer with B2B go-to-market foundations. Drafts ideal customer profile (ICP) hypotheses from closed deals, the target account list and sales notes; builds persona field guides, a positioning statement draft and messaging pillars; keeps a proof-point register with approval and expiry; and checks the result. The product marketer decides the ICP, the positioning and which claims are approved. Use when someone needs to define who to sell to, how to position a product, what the messaging pillars are, which claims can be proven, or needs input for a campaign theme.
+description: Assists a product marketer with B2B go-to-market foundations. Drafts ideal customer profile (ICP) hypotheses from closed deals, the target account list and sales notes; builds persona field guides, a positioning statement draft and messaging pillars; keeps a proof-point register with approval and expiry; reads competitors' public websites to track what they say and what changed, and suggests positioning, messaging and go-to-market moves from that competitive intelligence; drafts one-sheets and sales pitch deck outlines; and checks the result. The product marketer decides the ICP, the positioning and which claims are approved. Use when someone needs to define who to sell to, how to position a product, what competitors are saying, what the messaging pillars are, which claims can be proven, or needs input for a campaign theme.
 ---
 
 # Product Marketing Agent

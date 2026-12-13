@@ -6,13 +6,14 @@
 
 A helper for the product marketer. It does the reading and drafting that comes before any campaign, so the product marketer can spend their time on the decisions.
 
-**In plain terms, it answers three questions:**
+**In plain terms, it answers four questions:**
 
 1. **Who should we sell to?** It reads your past deals, sales notes and customer interviews, then suggests which kinds of customers are the best fit. This is the ideal customer profile (ICP).
 2. **What should we say?** It drafts the main messages for each type of buyer, and shows what customers actually said that supports them.
 3. **What can we prove?** It keeps a list of claims you can back up, who approved each one, and when it expires. If a claim has no approved proof, it won't be used.
+4. **What are competitors saying?** It reads your competitors' public websites (slowly, and only where the site allows it), notes their headlines, claims, pricing signals and proof, and shows what changed since the last look. It then suggests positioning and messaging moves, such as which claim to lead with, which to stop leading with and where the open ground is. Social media and ad libraries are looked up by hand and logged.
 
-**The product marketer decides.** The agent never picks the customer, never approves a claim and never writes the final positioning. Everything it drafts is marked DRAFT until a person confirms it.
+**The product marketer decides.** The agent never picks the customer, never approves a claim, never writes the final positioning and never says a competitor's claim is true. Everything it drafts is marked DRAFT until a person confirms it.
 
 The results go to the [Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) (step 2) and the [Content Strategy Assistant](https://github.com/rachelhong-marketing/b2b-content-strategy-assistant) (step 3). It works as a Claude Code skill (you ask for it) or an agent (it runs on its own). A small Python tool does the counting and checking.
 
@@ -242,7 +243,7 @@ Nine tools, one per step of a B2B campaign, from positioning to proving pipeline
 
 | Step | Tool | What it does |
 |---|---|---|
-| 1. Position | **B2B Product Marketing Agent** (this repo) | Assist the product marketer: draft ideal customer profile hypotheses from deals, target accounts and sales notes, plus persona guides, positioning and messaging pillars backed by approved proof. The product marketer decides. |
+| 1. Position | **B2B Product Marketing Agent** (this repo) | Assist the product marketer: draft ideal customer profile hypotheses from deals, target accounts and sales notes, read competitors' public websites for competitive intelligence, and suggest positioning and messaging moves, plus persona guides, pitch deck outlines and messaging pillars backed by approved proof. The product marketer decides. |
 | 2. Plan | [B2B Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) | Turn the positioning into a campaign theme, write the campaign plan and core brief, then draft execution briefs, keywords, landing page and ad copy, all checked before launch. |
 | 3. Content | [B2B Content Strategy Assistant](https://github.com/rachelhong-marketing/b2b-content-strategy-assistant) | Pick content topics inside the campaign theme from audience questions, news, competitors and keyword data, outline and check each piece so search and AI answer tools can quote it, and log whether AI answers cite you. |
 | 4. Audit | [B2B GEO Audit Kit](https://github.com/rachelhong-marketing/b2b-geo-audit-kit) | Check that your pages can be found and quoted by search and AI answer tools, and audit the content strategy for coverage gaps, stale and competing pages and funnel balance. |
